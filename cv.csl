@@ -1372,7 +1372,7 @@
             </choose>
             <text variable="note"/>
           </group>
-          <text variable="title" display="block"/>
+          <text variable="title" prefix=" | "/>
         </if>
         <else-if type="bill legal_case legislation treaty" match="any">
           <!-- Legal items have different orders and delimiters -->
