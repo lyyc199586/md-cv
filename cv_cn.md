@@ -36,7 +36,7 @@ header-includes:
 **博士后研究员** | 2024.10–至今 $\hfill$ _约翰霍普金斯大学_ (Johns Hopkins University), 巴尔的摩, 美国
 
 - 合作导师：[Somnath Ghosh](https://engineering.jhu.edu/case/faculty/somnath-ghosh/)
-- 结合科学机器学习（神经算子）与多尺度多物理场模型，开展无损评估（NDE）研究。
+- 结合科学机器学习（神经算子）与多尺度多物理场模型，开展无损检测（NDE）研究。
 
 **研究助理** | 2023.05–2023.08 $\hfill$ _阿贡国家实验室_ (Argonne National Lab), 莱蒙特, 美国
 
