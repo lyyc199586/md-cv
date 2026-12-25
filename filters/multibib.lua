@@ -124,8 +124,8 @@ local function create_topic_bibliography (div)
   -- First block of the result contains the dummy paragraph, second is
   -- the refs Div filled by citeproc.
   div.content = res.blocks[2].content
-  -- CV papers stay in one list: descending year, then the candidate's
-  -- first-author work. Preserve citeproc order for all remaining ties.
+  -- CV papers stay in one list: descending year, then first-author work,
+  -- then descending publication month/day. Preserve citeproc order for remaining ties.
   if name == 'paper' then
     local records = {}
     for _, ref in ipairs(utils.references(tmp_doc)) do
@@ -133,6 +133,8 @@ local function create_topic_bibliography (div)
       local parts = ref.issued and ref.issued['date-parts'] or {}
       records['ref-' .. stringify(ref.id)] = {
         year = tonumber(parts[1] and stringify(parts[1][1])) or 0,
+        month = tonumber(parts[1] and stringify(parts[1][2] or '')) or 0,
+        day = tonumber(parts[1] and stringify(parts[1][3] or '')) or 0,
         first_author = stringify(first.family or '') == 'Liu'
           and stringify(first.given or '') == 'Yangyuanchen'
       }
@@ -143,6 +145,8 @@ local function create_topic_bibliography (div)
       local ra, rb = records[a.identifier], records[b.identifier]
       if ra.year ~= rb.year then return ra.year > rb.year end
       if ra.first_author ~= rb.first_author then return ra.first_author end
+      if ra.month ~= rb.month then return ra.month > rb.month end
+      if ra.day ~= rb.day then return ra.day > rb.day end
       return positions[a.identifier] < positions[b.identifier]
     end)
     for i, entry in ipairs(div.content) do
